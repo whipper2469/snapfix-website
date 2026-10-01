@@ -40,6 +40,7 @@
       <a href="#apps">Apps</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="church-assistant/">For Churches</a>
     </div>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -195,6 +196,7 @@
       <a href="snapfix/support.html">SnapFix support</a>
       <a href="https://cherishtlc.life/" target="_blank" rel="noopener">Cherish</a>
       <a href="https://sermon-scribe.com/" target="_blank" rel="noopener">Sermon Scribe</a>
+      <a href="church-assistant/">Church assistant</a>
       <a href="snapfix/privacy.html">Privacy</a>
       <a href="snapfix/terms.html">Terms</a>
       <a href="mailto:hello@claybirdlabs.com">Contact</a>
@@ -234,7 +236,7 @@
   var progress = document.getElementById('progress');
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
   var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.querySelector(h) : null; })
     .filter(Boolean);
   var ticking = false;
 
